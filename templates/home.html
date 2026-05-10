@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>All Articles</h2>
+{% for article in articles %}
+    <div>
+        <h3><a href="/articles/{{ article.slug }}/">{{ article.title }}</a></h3>
+        <p>By {{ article.author.username }} | {{ article.created_at|date:"d M Y" }}</p>
+        <p>Tags: {% for tag in article.tags.all %}<span style="padding: 4px 8px;">#{{ tag.name }}</span> {% endfor %}</p>
+    </div>
+    <hr>
+{% empty %}
+    <p>No articles yet!</p>
+{% endfor %}
+{% endblock %}

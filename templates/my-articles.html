@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>My Articles</h2>
+{% for article in articles %}
+    <div>
+        <h3><a href="/articles/{{ article.slug }}/">{{ article.title }}</a></h3>
+        <p>{{ article.created_at|date:"d M Y" }}</p>
+        <a href="/articles/{{ article.slug }}/edit/">Edit</a> |
+        <a href="/articles/{{ article.slug }}/delete/">Delete</a>
+    </div>
+    <hr>
+{% empty %}
+    <p>You have no articles yet.</p>
+{% endfor %}
+{% endblock %}

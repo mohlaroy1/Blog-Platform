@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding:20px;">
+    <h2>{{ article.title }}</h2>
+    <p>By {{ article.author.username }} | {{ article.created_at|date:'d.m.Y' }}</p>
+    <p>{{ article.context }}</p>
+    <p>Tags: {% for tag in article.tags.all %}<span style="padding: 4px 8px; display: inline-block;">#{{ tag.name }}</span> {% endfor %}</p>
+
+    {% if request.user == article.author %}
+    <a href="/articles/{{ article.slug }}/edit/">Edit</a> |
+    <a href="/articles/{{ article.slug }}/delete/">Delete</a>
+
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Delete "{{ article.title }}"?</h2>
+<p>This action CANNOT be UNDONE.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, delete</button>
+    <a href="/articles/{{ article.slug }}/">Cancel</a>
+</form>
+{% endblock %}
